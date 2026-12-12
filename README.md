@@ -82,6 +82,17 @@ Post content goes here.
 
 The collection is currently empty, so the build may warn about the missing posts directory. Create `src/content/posts/` when adding the first article. Review names, photos and links with the people featured before publishing a post or updating the roster.
 
+## Check the first post before publishing
+
+Save the example above as `src/content/posts/day-01.md` in a local checkout. Run `bun run build` and `bun preview`, then open `/posts/day-01/` on the preview origin. Look for the title, author, date, `daily-burn` tag and body.
+
+Two small edits isolate common publishing problems.
+
+- Remove `tags` and rebuild. [PostLayout](src/layouts/PostLayout.astro) defaults to an empty array and skips the tag row.
+- Change just `excerpt` and rebuild. The schema accepts the field, but the [post route](src/pages/posts/%5B...slug%5D.astro) passes only the title, date, author and tags to the layout. The excerpt won't appear in the article.
+
+If the page is missing, check the filename and collection ID first. The route uses `post.id` as the slug, following [Astro’s content collection routing pattern](https://docs.astro.build/en/guides/content-collections/).
+
 ## Deployment
 
 Astro generates a static `dist/` directory. The [Cloudflare Pages workflow](.github/workflows/deploy.yml) runs on pushes to `main` and supports manual dispatch. Review the target in [wrangler.toml](wrangler.toml) before deploying a fork.
