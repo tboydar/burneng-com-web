@@ -3,7 +3,7 @@
 @import "@fontsource-variable/inter";
 
 /* ===== CSS Variables — Fire Palette ===== */
-:root {
+@theme static {
   --color-ember: #FF6B35;
   --color-flame: #F7931E;
   --color-coal: #1A1A1A;
@@ -12,7 +12,9 @@
   --color-ink: #2B2B2B;
   --color-muted: #6B7280;
   --color-accent: #06A77D;
+}
 
+:root {
   color-scheme: light dark;
 }
 
@@ -34,17 +36,6 @@
 }
 
 /* ===== Base Styles ===== */
-@theme {
-  --color-ember: var(--color-ember);
-  --color-flame: var(--color-flame);
-  --color-coal: var(--color-coal);
-  --color-ash: var(--color-ash);
-  --color-glow: var(--color-glow);
-  --color-ink: var(--color-ink);
-  --color-muted: var(--color-muted);
-  --color-accent: var(--color-accent);
-}
-
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-primary, var(--color-ash));

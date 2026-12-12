@@ -1,12 +1,15 @@
 # AI Burn English — AI共燃英語團
 
-> 21 days. A group of people whose English isn't great, getting better together with AI.
+A Traditional Chinese website for a 21-day English practice group. Participants use AI to rehearse everyday conversations and build a daily practice habit together.
 
-## What is this?
+## Site guide
 
-The **AI Burn English** website is the official home of a 21-day, AI-assisted English co-learning group. It is not for people who are already good at English; it is for people who want to build a steady practice habit and get better together.
-
-The site introduces the group, explains the daily practice format, shows the team roster, and guides visitors who want to join as members or pacemakers. Site copy is written primarily in Traditional Chinese (zh-TW).
+| Page | What to edit |
+| --- | --- |
+| [Home](src/pages/index.astro) | Landing page sections and calls to action |
+| [Method](src/pages/method.astro) | How the group practices each day |
+| [Join](src/pages/join.astro) | Instructions for joining as a member or pacemaker |
+| [Team](src/pages/team.astro) | Page layout and the [team roster](src/components/TeamGrid.astro) |
 
 ## Features
 
@@ -19,14 +22,15 @@ The site introduces the group, explains the daily practice format, shows the tea
 
 ## Tech Stack
 
-- **Runtime**: Bun
-- **Framework**: Astro 5
+- **Runtime**: Node.js 26 with Bun for package management
+- **Framework**: Astro 7
 - **Styling**: Tailwind CSS v4
 - **Animation**: p5.js
 - **Deployment**: Cloudflare Pages
 
 ## Prerequisites
 
+- Node.js 22.23.4 or later (the deployment workflow uses Node.js 26)
 - [Bun](https://bun.sh/) installed locally
 
 ## Local Development
@@ -53,7 +57,7 @@ There are no dedicated test or lint scripts in `package.json`; `bun run build` i
 public/           # Static assets served from the site root
 src/
 ├── components/   # Reusable Astro components and interactive UI
-├── content/      # Astro content collection schema
+├── content.config.ts  # Markdown posts collection
 ├── layouts/      # Shared page layouts
 ├── lib/          # Shared constants
 ├── pages/        # Routes, including the future posts route
@@ -62,7 +66,7 @@ src/
 
 ## Adding a Post
 
-The `posts` collection schema is defined in `src/content/config.ts`. To publish a post, add a Markdown file under `src/content/posts/` with frontmatter matching the schema:
+The `posts` collection schema is defined in [`src/content.config.ts`](src/content.config.ts). To publish a post, add a Markdown file under `src/content/posts/` with frontmatter matching the schema:
 
 ```markdown
 ---
@@ -76,11 +80,11 @@ excerpt: "21 天共學的第一篇練習紀錄。"
 Post content goes here.
 ```
 
-The collection is currently empty, so Astro may print a warning that `src/content/posts/` does not exist. The build still succeeds; the warning disappears after the first post is added.
+The collection is currently empty, so the build may warn about the missing posts directory. Create `src/content/posts/` when adding the first article. Review names, photos and links with the people featured before publishing a post or updating the roster.
 
 ## Deployment
 
-Pushes to `main` automatically build and deploy through `.github/workflows/deploy.yml`; the workflow can also be run manually with `workflow_dispatch`.
+Astro generates a static `dist/` directory. The [Cloudflare Pages workflow](.github/workflows/deploy.yml) runs on pushes to `main` and supports manual dispatch. Review the target in [wrangler.toml](wrangler.toml) before deploying a fork.
 
 Required GitHub Actions secrets:
 
@@ -111,7 +115,7 @@ The fire animation imports p5.js, which makes the generated client bundle larger
 
 ## Philosophy
 
-- Warm, handcrafted feel — not cold AI aesthetic
+- Warm colors and hand-drawn details
 - Paper texture + fire palette
 - Mobile-first, accessible
 - Written in Traditional Chinese (zh-TW) first
